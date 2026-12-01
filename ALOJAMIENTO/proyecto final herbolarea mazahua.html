@@ -1,0 +1,1280 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Herbolaria Mazahua | Saberes Ancestrales</title>
+<meta name="description" content="Catálogo educativo de plantas medicinales y patrimonio cultural mazahua de San Felipe del Progreso, Estado de México.">
+
+<link rel="preconnect" href="https://commons.wikimedia.org">
+<link rel="preconnect" href="https://upload.wikimedia.org" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+
+<style>
+:root {
+  --verde: #234b32;
+  --verde2: #426b43;
+  --crema: #faf5e9;
+  --dorado: #c69a47;
+  --rojo: #a53e37;
+  --cafe: #63452f;
+  --texto: #343d32;
+  --blanco: #fffdf8;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--crema);
+  color: var(--texto);
+  line-height: 1.7;
+}
+
+img { max-width: 100%; }
+a { color: var(--verde2); }
+button, input, select { font: inherit; }
+
+header {
+  color: white;
+  text-align: center;
+  padding: 45px 18px 38px;
+  background:
+    linear-gradient(135deg, #173c29ee, #355e3bee),
+    url()
+    center/cover;
+  position: relative;
+  border-bottom: 7px solid var(--dorado);
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 12px;
+  color: #f4d79b;
+  font-weight: bold;
+}
+
+header h1 {
+  margin: 8px 0;
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 5vw, 52px);
+  line-height: 1.15;
+}
+
+header p { margin: 7px 0; }
+
+.ornament {
+  color: #f4d79b;
+  letter-spacing: 8px;
+  font-size: 20px;
+  margin: 12px 0;
+}
+
+/* Navegación */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--verde);
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 9px;
+  border-bottom: 3px solid var(--dorado);
+}
+
+nav button {
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  padding: 11px 15px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+nav button:hover,
+nav button.on {
+  background: var(--dorado);
+  color: #241d12;
+}
+
+.container {
+  width: min(1120px, 94%);
+  margin: 28px auto;
+}
+
+section { display: none; }
+section.on { display: block; }
+
+h2 {
+  color: var(--verde);
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: clamp(25px, 4vw, 35px);
+  margin: 15px 0 5px;
+}
+
+h3 { color: var(--verde2); }
+
+.subtitle {
+  text-align: center;
+  color: #776449;
+  margin: 0 auto 24px;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: var(--dorado);
+  margin: 18px 0 25px;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  height: 2px;
+  background: #d9c49a;
+  flex: 1;
+}
+
+.hero {
+  display: block;
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 4px solid white;
+  box-shadow: 0 5px 18px #00000015;
+}
+
+.box {
+  background: var(--blanco);
+  border: 1px solid #e3d5b9;
+  border-left: 6px solid var(--dorado);
+  border-radius: 9px;
+  padding: 22px;
+  margin: 20px 0;
+}
+
+.box h3 { margin-top: 0; }
+
+.btn {
+  display: inline-block;
+  background: var(--verde);
+  color: white;
+  border: 0;
+  padding: 11px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  text-decoration: none;
+  margin: 4px;
+}
+
+.btn:hover {
+  background: var(--rojo);
+  color: white;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.stat {
+  text-align: center;
+  padding: 20px 10px;
+  background: white;
+  border: 1px solid #e0d2b6;
+  border-radius: 10px;
+}
+
+.stat strong {
+  display: block;
+  color: var(--verde);
+  font-family: Georgia, serif;
+  font-size: 32px;
+}
+
+.stat span { font-size: 14px; }
+
+/* Catálogo */
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0 10px;
+}
+
+.tools input, .tools select {
+  flex: 1;
+  min-width: 200px;
+  padding: 12px;
+  border: 1px solid #cdbd9c;
+  border-radius: 7px;
+  background: white;
+  color: var(--texto);
+}
+
+#cnt { font-size: 14px; color: #6d644f; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  border: 1px solid #e2d5bc;
+  border-radius: 11px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px #0000000c;
+  transition: transform .2s, box-shadow .2s;
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px #00000016;
+}
+
+.card-media {
+  margin: 0;
+  background: #f5efe0;
+  border-bottom: 1px solid #eadec6;
+}
+
+.card-media img {
+  display: block;
+  width: 100%;
+  height: 185px;
+  object-fit: cover;
+  background: #dbe3d1;
+}
+
+.img-credit {
+  padding: 6px 12px;
+  font-size: 11px;
+  line-height: 1.35;
+  color: #6b5f49;
+  background: #f8f3e6;
+}
+
+.img-credit a {
+  color: var(--cafe);
+  text-decoration: underline;
+}
+
+.cb {
+  padding: 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.cb h3 { margin: 0; font-size: 21px; }
+
+.sci {
+  font-style: italic;
+  color: #81745d;
+  font-size: 13px;
+  margin: 0 0 8px;
+}
+
+.langs {
+  background: #f8f3e6;
+  border: 1px solid #eadec6;
+  border-radius: 7px;
+  padding: 7px 10px;
+  margin-bottom: 10px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #4f4637;
+}
+
+.langs div strong {
+  color: var(--cafe);
+}
+
+.tags-row {
+  margin-bottom: 6px;
+}
+
+.tag {
+  display: inline-block;
+  background: #e9efdf;
+  color: #345335;
+  border-radius: 15px;
+  padding: 3px 9px;
+  font-size: 11px;
+  margin: 2px 3px 5px 0;
+}
+
+.tag.mazahua {
+  background: #f4e1cb;
+  color: #8a4430;
+}
+
+.cb p { font-size: 14px; margin: 8px 0; }
+
+details {
+  margin-top: auto;
+  border-top: 1px solid #eee3ce;
+  padding-top: 10px;
+}
+
+summary {
+  cursor: pointer;
+  color: var(--verde);
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.detail-list {
+  margin-top: 10px;
+  font-size: 13.5px;
+}
+
+.detail-list p {
+  margin: 7px 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.detail-list strong {
+  color: var(--verde);
+}
+
+.warn {
+  background: #fff5e2;
+  border-left: 4px solid #bf7b2d;
+  padding: 10px;
+  font-size: 13px;
+  border-radius: 5px;
+  margin-top: 10px;
+}
+
+.warn strong {
+  color: #8a4b10;
+}
+
+.empty {
+  text-align: center;
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+}
+
+/* Tablas y cultura */
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+th, td {
+  border: 1px solid #d7c9ad;
+  padding: 12px;
+  text-align: left;
+}
+
+th { background: var(--verde); color: white; }
+
+.culture-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 18px;
+}
+
+.culture-card {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #e0d0af;
+}
+
+.culture-card img {
+  width: 100%;
+  height: 205px;
+  object-fit: cover;
+}
+
+.culture-card div { padding: 15px; }
+
+.source {
+  background: white;
+  border: 1px solid #e0d2b6;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 12px 0;
+}
+
+.source a { font-weight: bold; }
+
+.aviso {
+  background: #fff4df;
+  border: 1px solid #d9b879;
+  border-radius: 9px;
+  padding: 18px;
+  margin-top: 20px;
+}
+
+footer {
+  margin-top: 45px;
+  background: var(--verde);
+  color: white;
+  text-align: center;
+  padding: 28px 15px;
+  border-top: 6px solid var(--dorado);
+}
+
+footer p { margin: 6px; }
+
+@media (max-width: 650px) {
+  header { padding: 30px 14px; }
+  .hero { height: 220px; }
+  .container { width: 92%; margin: 18px auto; }
+  .box { padding: 16px; }
+  .tools { flex-direction: column; }
+  .tools input, .tools select { width: 100%; min-width: 0; }
+  .grid { grid-template-columns: 1fr; }
+  nav { justify-content: flex-start; }
+  nav button { padding: 9px 10px; font-size: 13px; }
+  th, td { padding: 8px; font-size: 13px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="eyebrow">Patrimonio natural y cultural</div>
+  <h1>Herbolaria Mazahua</h1>
+  <div class="ornament">✿ ━ ❋ ━ ✿</div>
+  <p>Plantas medicinales y saberes tradicionales</p>
+  <p>San Felipe del Progreso · Estado de México</p>
+</header>
+
+<nav aria-label="Navegación principal">
+  <button data-s="inicio" class="on">Inicio</button>
+  <button data-s="datos">Proyecto</button>
+  <button data-s="plantas">Catálogo</button>
+  <button data-s="cultura">Cultura mazahua</button>
+  <button data-s="fuentes">Fuentes</button>
+</nav>
+
+<main class="container">
+
+<!-- INICIO -->
+<section id="inicio" class="on">
+  <h2>Raíces que dan vida</h2>
+  <p class="subtitle">Conocimiento, naturaleza e identidad de nuestro pueblo</p>
+  <div class="divider">✿</div>
+
+  <img class="hero"
+    src="https://foodandpleasure.com/wp-content/uploads/2024/06/centro-ceremonial-mazahua57.jpg"
+    alt="Plantas y hierbas naturales"
+    fetchpriority="high"
+    decoding="async"
+    onerror="this.style.display='none'">
+
+  <div class="box">
+    <h3>Bienvenidos a nuestro proyecto</h3>
+    <p>
+      En esta página web hablaremos sobre las
+      plantas utilizadas tradicionalmente en la comunidad mazahua (Jñatrjo)
+      Así como tambien buscamos el dar reconocimiento a nuestros ancestros por obtener y compartir sus conocimientos de generación
+      en generación por las familias y comunidades mazahuas.
+    </p>
+  </div>
+
+  <div class="box">
+    <h3>Explora nuestro portal</h3>
+    <p>Consulta la información de las plantas, conoce el propósito del proyecto y descubre fuentes para aprender más sobre la cultura mazahua.</p>
+    <button class="btn" data-s="plantas">Explorar las plantas</button>
+    <button class="btn" data-s="datos">Conocer el proyecto</button>
+  </div>
+</section>
+
+<!-- DATOS DEL PROYECTO -->
+<section id="datos">
+  <h2>Datos del proyecto</h2>
+  <p class="subtitle">Información general de nuestro trabajo escolar</p>
+  <div class="divider">✿</div>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>Proyecto transversal</th><td>Herbolarea Mazahua</td></tr>
+      <tr><th>Fase</th><td>Fase 4</td></tr>
+      <tr><th>Semestre</th><td>3er semestre, grupo 301</td></tr>
+      <tr><th>Plantel</th><td>CECyTEM Plantel:San Felipe del Progreso</td></tr>
+      <tr><th>Modulo 2</th><td>Desarrolla software con herramientas orientadas a la productividad</td></tr>
+      <tr><th>Integrantes</th><td> <p>•Cristian Cruz Mateos</p> <p>•Abigail Criz Ortega</p> 
+        <p>•Erik Oliver Mateo Cruz</p> </td></tr>
+      <tr><th>Objetivo</th><td>Recaudar información sobre las propiedades curativas de las planatas que se encuentran en la comunidad Mazahua y poder compartirla a travez de una pagina web para facilitar su difusiónde la misma</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- CATÁLOGO -->
+<section id="plantas">
+  <h2>Catálogo de plantas medicinales</h2>
+  <p class="subtitle">Busca por nombre en español, mazahua, inglés, categoría o uso tradicional</p>
+  <div class="divider">✿</div>
+
+  <div class="tools">
+    <input id="q" type="search" placeholder="Ejemplo: manzanilla, chamomile, xingoroxo, tos..." aria-label="Buscar plantas">
+    <select id="cat" aria-label="Filtrar por categoría">
+      <option value="">Todas las categorías</option>
+    </select>
+  </div>
+
+  <p id="cnt" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+
+  <div class="aviso">
+    <strong>Precaución:</strong> La información de este catálogo es educativa y no sustituye la consulta médica profesional.
+  </div>
+</section>
+
+<!-- CULTURA -->
+<section id="cultura">
+  <h2>Cultura y patrimonio mazahua</h2>
+  <p class="subtitle">Una tradición que se transmite entre generaciones</p>
+  <div class="divider">✿</div>
+  <div class="box">
+    <h3>Identidad y conocimientos comunitarios</h3>
+    <p>La cultura mazahua (Jñatrjo) es un legado vivo que florece en el corazón del Estado de México y Michoacán, donde la tierra, la palabra y la comunidad se entrelazan. A través de su lengua materna, sus bordados llenos de color y símbolos ancestrales, y el profundo respeto por los ciclos de la naturaleza y la herbolaria tradicional, el pueblo mazahua preserva una identidad rica en sabiduría y resistencia. Honrar sus tradiciones es reconocer el valor de los saberes transmitidos de generación en generación por los abuelos y familias que mantienen viva la memoria y el espíritu de nuestras raíces.
+    Además de su maestría artesanal, el pueblo mazahua preserva una rica vida ceremonial. Destacan festividades como la ceremonia del Fuego Nuevo, que marca sus ciclos agrícolas, y la labor fundamental de parteras y curanderos tradicionales, quienes son guardianes de la salud comunitaria y el conocimiento herbolario.</p>
+  </div>
+</section>
+
+<!-- FUENTES -->
+<section id="fuentes">
+  <h2>Fuentes y referencias</h2>
+  <p class="subtitle">Sitios de consulta para ampliar la investigación</p>
+  <div class="divider">✿</div>
+  <div class="source">
+    <h3>Secretaría de Cultura</h3>
+    <p>Proyecto mazahua sobre el rescate del uso de hierbas medicinales.</p>
+    <a href="https://www.gob.mx/cultura/prensa/proyecto-mazahua-rescata-el-uso-de-hierbas-medicinales-en-el-estado-de-mexico" target="_blank" rel="noopener noreferrer">Consultar referencia</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="ornament">✿ ━ ❋ ━ ✿</div>
+  <p><strong>Herbolaria Mazahua · CECyTEM San felipe del progreso · 2026</strong></p>
+</footer>
+
+<script>
+// Estructura de cada planta:
+// { es, maz, en, sci, cat, resumen, descripcion, partes, preparacion, precaucion, regMazahua, img, credito, fuenteImg }
+const P = [
+  {
+    es: "Manzanilla",
+    maz: "Mbäts'i / Manzanilla (préstamo adaptado)",
+    en: "Chamomile",
+    sci: "Matricaria recutita",
+    cat: "Digestiva",
+    resumen: "Planta herbácea aromática ampliamente valorada por sus flores calmantes para el estómago.",
+    descripcion: "Hierba anual de tallos delgados y flores pequeñas con centro amarillo y pétalos blancos. En los traspatios y huertos familiares de la región mazahua se cultiva por su nobleza para aliviar cólicos, pesadez estomacal, gases e irritación ocular leve, así como para favorecer el descanso.",
+    partes: "Capítulos florales (flores) y tallos tiernos.",
+    preparacion: "Infusión con una cucharada de flores secas o frescas en agua recién hervida, reposada durante 5 a 10 minutos.",
+    precaucion: "Puede causar reacciones alérgicas en personas sensibles a las plantas de la familia de las asteráceas.",
+    regMazahua: 0,
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Matricaria_recutita.jpg?width=500",
+    credito: "Fotografía: Mussklprozz / Wikimedia Commons (CC BY-SA 3.0)",
+    fuenteImg: "https://commons.wikimedia.org/wiki/File:Matricaria_recutita.jpg"
+  },
+  {
+    es: "Hierbabuena",
+    maz: "T'äxi ndähi / Hierbabuena",
+    en: "Spearmint",
+    sci: "Mentha spicata",
+    cat: "Digestiva",
+    resumen: "Planta aromática de hojas verdes y frescas utilizada para malestares digestivos y espasmos.",
+    descripcion: "Planta perenne de aroma mentolado suave y hojas dentadas que crece fácilmente en lugares húmedos cerca de acequias y patios. Se emplea tradicionalmente para calmar el dolor de estómago, reducir la inflamación abdominal, aliviar náuseas y refrescar el aliento.",
+    partes: "Hojas frescas o secas y puntas tiernas.",
+    preparacion: "Infusión de 4 a 6 hojas frescas en una taza de agua caliente; también se añade a caldos tradicionales.",
+    precaucion: "Evitar el uso de aceites esenciales concentrados en niños pequeños o personas con reflujo gastroesofágico severo.",
+    regMazahua: 0,
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Mint_leaves_(Mentha_spicata).jpg?width=500",
+    credito: "Fotografía: Commonists / Wikimedia Commons (CC BY-SA 4.0)",
+    fuenteImg: "https://commons.wikimedia.org/wiki/File:Mint_leaves_(Mentha_spicata).jpg"
+  },
+  {
+    es: "Sábila",
+    maz: "Xits'i / Sábila",
+    en: "Aloe vera",
+    sci: "Aloe vera",
+    cat: "Piel y golpes",
+    resumen: "Suculenta de pencas carnosas cuyo gel interior se usa para regenerar y refrescar la piel.",
+    descripcion: "Planta suculenta de hojas gruesas con bordes espinosos que almacena un mucílago transparente rico en agua y compuestos calmantes. En las comunidades se tiene cerca del hogar como remedio inmediato para quemaduras leves, raspones, picaduras e hidratación cutánea.",
+    partes: "Pulpa o gel transparente del interior de la penca.",
+    preparacion: "Se corta la penca, se deja escurrir el líquido amarillo y se aplica el gel limpio directamente sobre la piel.",
+    precaucion: "El látex amarillo (aloína) bajo la corteza es irritante y laxante fuerte; no debe ingerirse sin procesamiento.",
+    regMazahua: 0,
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Aloe_vera_A.jpg?width=500",
+    credito: "Fotografía: Wouter Hagens / Wikimedia Commons (Dominio público)",
+    fuenteImg: "https://commons.wikimedia.org/wiki/File:Aloe_vera_A.jpg"          
+  },
+  {
+    es: "Estafiate",
+    maz: "Ts'i'i / K'äxä ts'i'i",
+    en: "White sagebrush / Mexican wormwood",
+    sci: "Artemisia ludoviciana",
+    cat: "Digestiva",
+    resumen: "Planta silvestre de follaje plateado y sabor amargo fundamental en la herbolaria tradicional.",
+    descripcion: "Arbusto herbáceo aromático de hojas blanquecinas y envés velloso que crece en milpas, bordes de caminos y cerros. Es considerada una planta de naturaleza 'caliente' en la medicina tradicional mazahua, empleada contra el 'empacho', dolor de estómago, parásitos y enfriamientos.",
+    partes: "Hojas y ramas floridas.",
+    preparacion: "Cocimiento breve o infusión de una ramita pequeña en agua; a veces se combina con manzanilla o hierbabuena para suavizar su amargor.",
+    precaucion: "Contiene tuyona; no debe consumirse en dosis altas, por periodos prolongados ni durante el embarazo o lactancia.",
+    regMazahua: 1,
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Artemisia_ludoviciana_Silver_Queen_2020-06-23_0681.jpg?width=500",
+    credito: "Fotografía: Salicyna / Wikimedia Commons (CC BY-SA 4.0)",
+    fuenteImg: "https://commons.wikimedia.org/wiki/File:Artemisia_ludoviciana_Silver_Queen_2020-06-23_0681.jpg"
+  },
+  {
+    es: "Marrubio",
+    maz: "K'äxä ndähi / Marrubio",
+    en: "White horehound",
+    sci: "Marrubium vulgare",
+    cat: "Respiratoria",
+    resumen: "Hierba de hojas rugosas y sabor amargo usada para despejar las vías respiratorias y la tos.",
+    descripcion: "Planta perenne de tallos cuadrangulares y hojas redondeadas cubiertas de pelillos blancos que crece en terrenos baldíos y orillas de parcelas. Se valora por su acción expectorante para ayudar a expulsar flemas, calmar la tos y estimular la digestión.",
+    partes: "Hojas y sumidades floridas.",
+    preparacion: "Infusión de hojas secas endulzada con miel de abeja para suavizar su intenso sabor amargo.",
+    precaucion: "Evitar durante el embarazo y consultar al médico si existen problemas cardíacos o presión arterial baja.",
+    regMazahua: 1,
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Marrubium_vulgare8.jpg?width=500",
+    credito: "Fotografía: Eugene Zelenko / Wikimedia Commons",
+    fuenteImg: "https://commons.wikimedia.org/wiki/File:Marrubium_vulgare8.jpg"
+  },
+  {
+    es: "Altamisa",
+    maz: "Ndäxä / Altamisa",
+    en: "Feverfew",
+    sci: "Tanacetum parthenium",
+    cat: "Otras",
+    resumen: "Planta aromática de flores parecidas a la manzanilla empleada para dolores de cabeza y malestares femeninos.",
+    descripcion: "Planta herbácea muy ramificada con hojas verde claro recortadas y flores blancas con centro amarillo. En la tradición local se utiliza tanto en infusiones suaves como en baños o limpias para aliviar dolor de cabeza, fiebre leve y cólicos menstruales.",
+    partes: "Hojas y flores.",
+    preparacion: "Infusión ligera de pocas hojas o uso externo en baños de temazcal y vaporizaciones.",
+    precaucion: "Puede provocar irritación bucal si se mastica fresca, reacciones alérgicas o interactuar con anticoagulantes. Evitar en el embarazo.",
+    regMazahua: 1,
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Tanacetum_parthenium_2020-09-18_2638.jpg?width=500",
+    credito: "Fotografía: Salicyna / Wikimedia Commons (CC BY-SA 4.0)",
+    fuenteImg: "https://commons.wikimedia.org/wiki/File:Tanacetum_parthenium_2020-09-18_2638.jpg"
+  },
+  {
+    es: "Hierba mora",
+    maz: "T'oxä / Ch'ijñi",
+    en: "Black nightshade",
+    sci: "Solanum nigrescens",
+    cat: "Piel y golpes",
+    resumen: "Planta silvestre de pequeñas flores blancas usada de manera externa para inflamaciones cutáneas.",
+    descripcion: "Hierba anual o perenne común en milpas y terrenos húmedos del Estado de México, con pequeñas flores blancas en racimo y frutos redondos que maduran a negro. Tradicionalmente se emplea por vía tópica para desinflamar granos, rozaduras, erupciones y golpes.",
+    partes: "Hojas y tallos tiernos (uso externo).",
+    preparacion: "Cocimiento de las hojas para lavar la zona afectada o aplicación de hojas machacadas en cataplasma.",
+    precaucion: "Los frutos verdes y partes de la planta contienen alcaloides (solanina); no ingerir sin conocimiento botánico y supervisión especializada.",
+    regMazahua: 1,
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Solanum_nigrescens_173461484.jpg?width=500",
+    credito: "Fotografía: Alex Abair / iNaturalist vía Wikimedia Commons",
+    fuenteImg: "https://commons.wikimedia.org/wiki/File:Solanum_nigrescens_173461484.jpg"
+  },
+  {
+    es: "Hierba de golpe",
+    maz: "Ts'i'i k'ü / Hierba del golpe",
+    en: "Pink evening primrose",
+    sci: "Oenothera rosea",
+    cat: "Piel y golpes",
+    resumen: "Pequeña planta silvestre de flores rosadas apreciada para desinflamar contusiones y moretones.",
+    descripcion: "Hierba rastrera o semi-erguida que florece en pastizales, bordes de cultivo y caminos con delicadas flores rosadas de cuatro pétalos. Es uno de los recursos más conocidos en la herbolaria del centro de México para aliviar golpes, torceduras e inflamaciones.",
+    partes: "Toda la parte aérea (tallos, hojas y flores).",
+    preparacion: "Hervida en agua para aplicar fomentos tibios o machacada fresca en emplasto sobre la zona golpeada.",
+    precaucion: "Uso principalmente externo. Si un golpe presenta inflamación severa o incapacidad de movimiento, acudir a valoración médica.",
+    regMazahua: 1,
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Oenothera_rosea_1.jpg?width=500",
+    credito: "Fotografía: Franz Xaver / Wikimedia Commons (CC BY-SA / GFDL)",
+    fuenteImg: "https://commons.wikimedia.org/wiki/File:Oenothera_rosea_1.jpg"
+  },
+  {
+    es: "Xingoroxo",
+    maz: "Xingoroxo",
+    en: "Mexican marigold (wild variety)",
+    sci: "Tagetes lunulata",
+    cat: "Digestiva",
+    resumen: "Planta silvestre de flores amarillas o anaranjadas documentada en la tradición botánica mazahua.",
+    descripcion: "Especie silvestre emparentada con el cempasúchil que crece en campos y laderas templadas, caracterizada por su aroma intenso y flores amarillas con marcas rojizas. En comunidades mazahuas se reconoce como planta medicinal para malestares estomacales y enfriamientos.",
+    partes: "Flores y hojas aromáticas.",
+    preparacion: "Infusión suave con unas cuantas flores y hojas, o incorporada en baños herbales tradicionales.",
+    precaucion: "Verificar su identificación botánica exacta en la localidad y no exceder las cantidades tradicionales.",
+    regMazahua: 1,
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Tagetes_lunulata,_the_Flor_de_Muerte_(9468456047).jpg?width=500",
+    credito: "Fotografía: Dick Culbert / Flickr vía Wikimedia Commons (CC BY 2.0)",
+    fuenteImg: "https://commons.wikimedia.org/wiki/File:Tagetes_lunulata,_the_Flor_de_Muerte_(9468456047).jpg"
+  },
+  {
+    es: "Mirto",
+    maz: "Ts'ita xits'i / Mirto",
+    en: "Scarlet hedgenettle",
+    sci: "Stachys coccinea",
+    cat: "Otras",
+    resumen: "Planta silvestre de flores tubulares rojas que atrae colibríes y se usa en remedios tradicionales.",
+    descripcion: "Planta herbácea de tallos vellosos y vistosas flores rojas alargadas que crece en bosques de encino-pino y cañadas. En la medicina popular se emplea ocasionalmente para calmar nervios, malestares estomacales leves o en baños tradicionales.",
+    partes: "Hojas y flores.",
+    preparacion: "Infusión leve de hojas y flores frescas según la costumbre de cada familia.",
+    precaucion: "Existe poca investigación clínica sobre su toxicidad; emplear únicamente en cantidades moderadas y bajo guía tradicional.",
+    regMazahua: 1,
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Stachys_coccinea.jpg?width=500",
+    credito: "Fotografía: Oscargsol / Wikimedia Commons",
+    fuenteImg: "https://commons.wikimedia.org/wiki/File:Stachys_coccinea.jpg"
+  },
+  {
+    es: "Epazote",
+    maz: "K'äxä / Epazote",
+    en: "Epazote / Wormseed",
+    sci: "Dysphania ambrosioides",
+    cat: "Digestiva",
+    resumen: "Hierba aromática indispensable en la cocina mexicana con propiedades digestivas y antiparasitarias.",
+    descripcion: "Planta anual de olor fuerte y penetrante, con hojas alargadas de bordes dentados. Además de dar sabor a frijoles, quesadillas y caldos, tradicionalmente se emplea en pequeñas cantidades para evitar gases y combatir parásitos intestinales.",
+    partes: "Hojas frescas o secas.",
+    preparacion: "En pequeñas cantidades dentro de los alimentos o en infusión muy ligera de 1 a 2 hojas.",
+    precaucion: "Contiene ascaridol, un compuesto tóxico en dosis elevadas. Nunca usar su aceite esencial ni administrarlo a niños pequeños o embarazadas.",
+    regMazahua: 0,
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Dysphania_ambrosioides_002.JPG?width=500",
+    credito: "Fotografía: H. Zell (Llez) / Wikimedia Commons (CC BY-SA 3.0)",
+    fuenteImg: "https://commons.wikimedia.org/wiki/File:Dysphania_ambrosioides_002.JPG"
+  },
+  {
+    es: "Árnica",
+    maz: "Ts'ita k'ü / Árnica",
+    en: "Arnica",
+    sci: "Arnica montana",
+    cat: "Piel y golpes",
+    resumen: "Planta de flores amarillas reconocida mundialmente para aliviar dolores musculares y hematomas.",
+    descripcion: "Planta herbácea de flores amarillas intensas apreciada por sus compuestos antiinflamatorios naturales. En los hogares se conserva en pomadas o tinturas para frotar músculos cansados, esguinces leves y golpes sin herida abierta.",
+    partes: "Flores desecadas.",
+    preparacion: "En pomadas, aceites macerados o compresas externas elaboradas a partir de la infusión de sus flores.",
+    precaucion: "Tóxica si se ingiere. No aplicar sobre heridas abiertas, cortes o piel lacerada.",
+    regMazahua: 0,
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Arnica_montana.JPG?width=500",
+    credito: "Fotografía: Barbara Studer / Wikimedia Commons (CC BY-SA 3.0)",
+    fuenteImg: "https://commons.wikimedia.org/wiki/File:Arnica_montana.JPG"
+  },
+  {
+    es: "Ruda",
+    maz: "Ruda (préstamo adaptado)",
+    en: "Rue",
+    sci: "Ruta graveolens",
+    cat: "Otras",
+    resumen: "Arbusto aromático de hojas verde azulado muy presente en huertos familiares y prácticas culturales.",
+    descripcion: "Planta perenne de aroma intenso y sabor muy amargo, cultivada en macetas y entradas de las casas. Tiene un papel destacado tanto en limpias y medicina tradicional como en remedios externos para dolor de oído y malestares menstruales.",
+    partes: "Hojas y tallos tiernos.",
+    preparacion: "Principalmente uso externo en frotaciones, ramos para limpias o infusiones muy diluidas.",
+    precaucion: "Planta potencialmente tóxica en dosis altas; estrictamente contraindicada en el embarazo y puede causar fotosensibilidad en la piel.",
+    regMazahua: 0,
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Ruta_graveolens_(common_rue),_close-up_of_flower_umbels_(SaatPilot).jpg?width=500",
+    credito: "Fotografía: Steffen Bauer (saatpilot.de) / Wikimedia Commons (CC BY 4.0)",
+    fuenteImg: "https://commons.wikimedia.org/wiki/File:Ruta_graveolens_(common_rue),_close-up_of_flower_umbels_(SaatPilot).jpg"
+  },
+  {
+    es: "Romero",
+    maz: "Romero (préstamo adaptado)",
+    en: "Rosemary",
+    sci: "Salvia rosmarinus",
+    cat: "Otras",
+    resumen: "Arbusto perenne de hojas en forma de aguja con aroma resinoso, útil para la circulación y el cabello.",
+    descripcion: "Arbusto leñoso muy resistente con pequeñas flores azuladas o violáceas. Se utiliza en la cocina, en fricciones con alcohol para dolores articulares, en enjuagues para fortalecer el cuero cabelludo y en infusiones digestivas.",
+    partes: "Hojas y ramas floridas.",
+    preparacion: "Infusión aromática, macerado en alcohol para frotaciones externas o cocimiento para enjuague capilar.",
+    precaucion: "Evitar dosis medicinales elevadas en personas con hipertensión no controlada o durante el embarazo.",
+    regMazahua: 0,
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Salvia_rosmarinus.jpg?width=500",
+    credito: "Fotografía: ZumaiaHE9 / Wikimedia Commons",
+    fuenteImg: "https://commons.wikimedia.org/wiki/File:Salvia_rosmarinus.jpg"
+  },
+  {
+    es: "Ajo",
+    maz: "Axux (préstamo antiguo)",
+    en: "Garlic",
+    sci: "Allium sativum",
+    cat: "Otras",
+    resumen: "Bulbo aromático con compuestos azufrados que apoyan la salud cardiovascular y las defensas.",
+    descripcion: "Planta bulbosa compuesta por dientes recubiertos de piel fina, cultivada desde la antigüedad tanto como alimento como medicina natural. Se valora por sus propiedades antimicrobianas, apoyo a la circulación y alivio en afecciones respiratorias.",
+    partes: "Bulbo (dientes de ajo).",
+    preparacion: "Consumido crudo o cocido en los alimentos, o macerado en miel para molestias de garganta.",
+    precaucion: "En exceso puede irritar el estómago e interactuar con medicamentos anticoagulantes.",
+    regMazahua: 0,
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Allium_sativum_(Amaryllidaceae).jpg?width=500",
+    credito: "Fotografía: Filo gèn' / Wikimedia Commons",
+    fuenteImg: "https://commons.wikimedia.org/wiki/File:Allium_sativum_(Amaryllidaceae).jpg"
+  },
+  {
+    es: "Jengibre",
+    maz: "Jengibre",
+    en: "Ginger",
+    sci: "Zingiber officinale",
+    cat: "Digestiva",
+    resumen: "Rizoma picante y aromático eficaz para calmar náuseas, mareos y enfriamientos de garganta.",
+    descripcion: "Tallo subterráneo (rizoma) de sabor cálido y ligeramente picante. Se utiliza ampliamente para estimular la digestión, aliviar el mareo por movimiento, reconfortar la garganta irritada y entrar en calor durante temporadas frías.",
+    partes: "Rizoma fresco o seco.",
+    preparacion: "Decocción de 2 o 3 rodajas finas hervidas durante 5 a 8 minutos, frecuentemente acompañado de limón y miel.",
+    precaucion: "Dosis altas pueden causar acidez estomacal; consultar al médico si se toman anticoagulantes o medicamentos para la diabetes.",
+    regMazahua: 0,
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Zingiber_officinale_002.JPG?width=500",
+    credito: "Fotografía: H. Zell (Llez) / Wikimedia Commons",
+    fuenteImg: "https://commons.wikimedia.org/wiki/File:Zingiber_officinale_002.JPG"
+  },
+  {
+    es: "Tila",
+    maz: "Ts'ita ndähi / Tila",
+    en: "Linden / Lime flower",
+    sci: "Tilia spp.",
+    cat: "Calmante",
+    resumen: "Flores aromáticas utilizadas tradicionalmente en infusión para reducir el estrés y conciliar el sueño.",
+    descripcion: "Árbol de copa frondosa cuyas flores amarillo-cremosas desprenden un aroma dulce y suave. Sus inflorescencias son uno de los remedios más populares para calmar los nervios, la ansiedad leve, la tensión y favorecer el descanso nocturno.",
+    partes: "Flores y brácteas secas.",
+    preparacion: "Infusión de una cucharada de flores en agua caliente, reposada 10 minutos antes de dormir.",
+    precaucion: "Puede potenciar el efecto de medicamentos sedantes; usar con moderación en personas con afecciones cardíacas.",
+    regMazahua: 0,
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Tilia_cordata_flowers.jpg?width=500",
+    credito: "Fotografía: Jean-Pol GRANDMONT / Wikimedia Commons (CC BY 3.0)",
+    fuenteImg: "https://commons.wikimedia.org/wiki/File:Tilia_cordata_JPG1a.jpg"
+  },
+  {
+    es: "Gordolobo",
+    maz: "Xits'i ndähi / Gordolobo",
+    en: "Mullein",
+    sci: "Verbascum thapsus",
+    cat: "Respiratoria",
+    resumen: "Planta de hojas aterciopeladas y flores amarillas empleada para suavizar la garganta y la tos.",
+    descripcion: "Planta robusta cubierta de vellosidad suave que produce una espiga alta de flores amarillas. Sus hojas y flores contienen mucílagos que ayudan a proteger las mucosas irritadas de la garganta y calmar la tos seca o con flemas.",
+    partes: "Flores y hojas (bien coladas).",
+    preparacion: "Infusión de flores y hojas secas; es muy importante colar con tela fina para retirar los pelillos de la planta.",
+    precaucion: "Colar siempre cuidadosamente para evitar que los vellos de las hojas irriten la garganta.",
+    regMazahua: 0,
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Verbascum_thapsus_2219.jpg?width=500",
+    credito: "Fotografía: Chris Light / Wikimedia Commons",
+    fuenteImg: "https://commons.wikimedia.org/wiki/File:Verbascum_thapsus_2219.jpg"
+  },
+  {
+    es: "Toronjil",
+    maz: "Toronjil / K'äxä ts'ita",
+    en: "Mexican giant hyssop",
+    sci: "Agastache mexicana",
+    cat: "Calmante",
+    resumen: "Planta nativa mexicana de aroma cítrico y flores moradas o rojas usada para los nervios y el corazón.",
+    descripcion: "Hierba aromática originaria de México, apreciada desde tiempos prehispánicos por su fragancia agradable entre menta y limón. Tradicionalmente se prepara para calmar el susto, la inquietud nerviosa, el insomnio y malestares digestivos asociados al estrés.",
+    partes: "Hojas y flores.",
+    preparacion: "Infusión de 3 a 4 ramitas frescas o secas en agua caliente durante 5 a 7 minutos.",
+    precaucion: "Consultar a un profesional de la salud si se toman medicamentos tranquilizantes o para la tiroides.",
+    regMazahua: 1,
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/AgastacheMexicana.jpg?width=500",
+    credito: "Fotografía: Chhe / Wikimedia Commons (Dominio público)",
+    fuenteImg: "https://commons.wikimedia.org/wiki/File:AgastacheMexicana.jpg"
+  },
+  {
+    es: "Zacate limón",
+    maz: "K'äxä xits'i / Té limón",
+    en: "Lemongrass",
+    sci: "Cymbopogon citratus",
+    cat: "Digestiva",
+    resumen: "Planta de hojas largas y aroma cítrico intenso que ayuda a la digestión y relaja.",
+    descripcion: "Gramínea perenne que forma matas densas de hojas alargadas con intenso aroma a limón debido a su contenido de citral. Es muy apreciada como bebida caliente reconfortante después de las comidas o para aliviar malestares gripales leves.",
+    partes: "Hojas y base tierna del tallo.",
+    preparacion: "Infusión o cocimiento breve de trozos de hoja fresca o seca en agua.",
+    precaucion: "No reemplaza tratamientos médicos en caso de fiebre alta o infecciones persistentes.",
+    regMazahua: 0,
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Yerba_luisa_(Cymbopogon_citratus).jpg?width=500",
+    credito: "Fotografía: Maria Lentzou / Archivo Centro Takiwasi vía Wikimedia Commons (CC BY-SA 4.0)",
+    fuenteImg: "https://commons.wikimedia.org/wiki/File:Yerba_luisa_(Cymbopogon_citratus).jpg"
+  },
+  {
+    es: "Eucalipto",
+    maz: "Eucalipto",
+    en: "Eucalyptus",
+    sci: "Eucalyptus globulus",
+    cat: "Respiratoria",
+    resumen: "Árbol de hojas aromáticas ricas en eucaliptol, utilizado en vahos para despejar la nariz.",
+    descripcion: "Árbol alto de corteza lisa y hojas alargadas verde azulado con un aroma balsámico penetrante. Sus hojas se emplean tradicionalmente en inhalaciones de vapor para aliviar la congestión nasal en catarros y resfriados.",
+    partes: "Hojas maduras.",
+    preparacion: "Vahos o inhalaciones de vapor hirviendo hojas en agua, o en ungüentos externos para el pecho.",
+    precaucion: "Nunca ingerir el aceite esencial puro, ya que es altamente tóxico. Evitar vahos directos en niños pequeños o personas con asma sensible.",
+    regMazahua: 0,
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Eucalyptus_globulus_002.JPG?width=500",
+    credito: "Fotografía: H. Zell (Llez) / Wikimedia Commons (CC BY-SA 3.0)",
+    fuenteImg: "https://commons.wikimedia.org/wiki/File:Eucalyptus_globulus_002.JPG"
+  },
+  {
+    es: "Salvia",
+    maz: "Salvia",
+    en: "Sage",
+    sci: "Salvia officinalis",
+    cat: "Respiratoria",
+    resumen: "Planta aromática de hojas aterciopeladas empleada en gargarismos para la garganta y encías.",
+    descripcion: "Subarbusto perenne de hojas grisáceas y textura suave con propiedades astringentes y antimicrobianas. Se utiliza tanto en la cocina como en infusiones tibias para hacer gárgaras ante irritación de garganta o inflamación de encías.",
+    partes: "Hojas.",
+    preparacion: "Infusión para gargarismos o enjuagues bucales, o en pequeñas cantidades como condimento culinario.",
+    precaucion: "Contiene tuyona; evitar su consumo interno concentrado o prolongado, especialmente en el embarazo y lactancia.",
+    regMazahua: 0,
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Salvia_officinalis_01_by_Line1.JPG?width=500",
+    credito: "Fotografía: Liné1 / Wikimedia Commons",
+    fuenteImg: "https://commons.wikimedia.org/wiki/File:Salvia_officinalis_01_by_Line1.JPG"
+  },
+  {
+    es: "Tomillo",
+    maz: "Tomillo",
+    en: "Thyme",
+    sci: "Thymus vulgaris",
+    cat: "Respiratoria",
+    resumen: "Hierba aromática de hojas diminutas con timol, beneficiosa para la tos y la digestión.",
+    descripcion: "Pequeño arbusto aromático de tallos leñosos y hojas muy pequeñas. Sus aceites naturales ayudan a calmar espasmos bronquiales, aliviar la tos y facilitar la digestión de comidas pesadas.",
+    partes: "Hojas y sumidades floridas.",
+    preparacion: "Infusión de una cucharadita de hojas en agua caliente o incorporado como especia en los alimentos.",
+    precaucion: "Evitar el uso de aceites esenciales concentrados por vía oral y moderar su uso medicinal en el embarazo.",
+    regMazahua: 0,
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Thymus_vulgaris_54555.jpg?width=500",
+    credito: "Fotografía: Stelian Kasabov (Galliano) / Wikimedia Commons (Dominio público)",
+    fuenteImg: "https://commons.wikimedia.org/wiki/File:Thymus_vulgaris_54555.jpg"
+  },
+  {
+    es: "Caléndula",
+    maz: "Ts'ita k'äxä / Mercadela",
+    en: "Calendula / Pot marigold",
+    sci: "Calendula officinalis",
+    cat: "Piel y golpes",
+    resumen: "Flor anaranjada o amarilla valorada por su capacidad para calmar, cicatrizar y proteger la piel.",
+    descripcion: "Planta herbácea de flores vistosas color naranja intenso que abren con el sol. Es uno de los ingredientes más nobles para el cuidado cutáneo: ayuda a regenerar piel irritada, rozaduras, grietas y quemaduras solares leves.",
+    partes: "Pétalos y cabezuelas florales.",
+    preparacion: "Pomadas, aceites macerados o infusión fría aplicada en compresas limpias sobre la piel.",
+    precaucion: "Puede provocar reacciones alérgicas leves en personas sensibles a flores de la familia de las margaritas.",
+    regMazahua: 0,
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Calendula_officinalis_marigold_flower.jpg?width=500",
+    credito: "Fotografía: YubKooka / Wikimedia Commons (CC BY-SA 4.0)",
+    fuenteImg: "https://commons.wikimedia.org/wiki/File:Calendula_officinalis_marigold_flower.jpg"
+  },
+  {
+    es: "Valeriana",
+    maz: "Valeriana",
+    en: "Valerian",
+    sci: "Valeriana officinalis",
+    cat: "Calmante",
+    resumen: "Planta cuya raíz se utiliza tradicionalmente para aliviar el insomnio y la tensión nerviosa.",
+    descripcion: "Planta perenne de flores rosadas o blancas cuyo valor medicinal reside principalmente en su raíz de olor característico. Se emplea para favorecer la relajación muscular y mejorar la calidad del descanso nocturno.",
+    partes: "Raíz y rizoma desecados.",
+    preparacion: "Decocción breve o maceración de la raíz seca, o en preparados estandarizados.",
+    precaucion: "Puede causar somnolencia diurna; no combinar con alcohol, sedantes ni conducir después de tomarla.",
+    regMazahua: 0,
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Valeriana_officinalis_(valerian),_flowering_plant_(SaatPilot).jpg?width=500",
+    credito: "Fotografía: Steffen Bauer (saatpilot.de) / Wikimedia Commons (CC BY 4.0)",
+    fuenteImg: "https://commons.wikimedia.org/wiki/File:Valeriana_officinalis_(valerian),_flowering_plant_(SaatPilot).jpg"
+  },
+  {
+    es: "Boldo",
+    maz: "Boldo",
+    en: "Boldo",
+    sci: "Peumus boldus",
+    cat: "Digestiva",
+    resumen: "Hojas aromáticas empleadas tradicionalmente tras comidas abundantes para estimular la digestión.",
+    descripcion: "Árbol originario de Sudamérica cuyas hojas coriáceas y aromáticas son muy conocidas en la herbolaria mexicana para aliviar la pesadez estomacal, la indigestión y estimular la función biliar.",
+    partes: "Hojas secas.",
+    preparacion: "Infusión breve de 1 o 2 hojas secas en agua caliente después de los alimentos.",
+    precaucion: "No debe usarse en personas con obstrucción de vías biliares, enfermedades hepáticas graves ni durante el embarazo.",
+    regMazahua: 0,
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Peumus_boldus_raceme_11.jpg?width=500",
+    credito: "Fotografía: Penarc / Wikimedia Commons (CC BY-SA 4.0)",
+    fuenteImg: "https://commons.wikimedia.org/wiki/File:Peumus_boldus_raceme_11.jpg"
+  },
+  {
+    es: "Cola de caballo",
+    maz: "Ndäxä xits'i / Cola de caballo",
+    en: "Horsetail",
+    sci: "Equisetum arvense",
+    cat: "Otras",
+    resumen: "Planta primitiva rica en minerales y sílice usada como diurético suave y remineralizante.",
+    descripcion: "Planta sin flores de tallos verdes segmentados y huecos que crece cerca de arroyos y zonas húmedas. Tradicionalmente se emplea para favorecer la eliminación de líquidos y fortalecer uñas y cabello gracias a su contenido mineral.",
+    partes: "Tallos estériles verdes.",
+    preparacion: "Decocción suave de los tallos secos durante 5 minutos, bien colada.",
+    precaucion: "Evitar su uso prolongado o en personas con insuficiencia renal, cardíaca o retención de líquidos de origen médico.",
+    regMazahua: 0,
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Equisetum_arvense.jpeg?width=500",
+    credito: "Fotografía: Kristian Peters (Fabelfroh) / Wikimedia Commons (GFDL)",
+    fuenteImg: "https://commons.wikimedia.org/wiki/File:Equisetum_arvense.jpeg"
+  },
+  {
+    es: "Nopal",
+    maz: "Xäni / Nopal",
+    en: "Prickly pear cactus",
+    sci: "Opuntia ficus-indica",
+    cat: "Otras",
+    resumen: "Cactácea emblemática de México rica en fibra soluble, mucílagos y antioxidantes.",
+    descripcion: "Cacto de pencas aplanadas (cladodios) y frutos dulces (tunas) fundamental en la alimentación y cultura del altiplano mexicano. Su alto contenido de fibra soluble ayuda a proteger la mucosa gástrica, regular la digestión y moderar la absorción de azúcares.",
+    partes: "Pencas tiernas (nopalitos) y frutos.",
+    preparacion: "Consumido asado, cocido en guisos tradicionales o licuado fresco en jugos.",
+    precaucion: "Debido a que puede reducir los niveles de glucosa en sangre, las personas con diabetes medicada deben monitorear sus niveles.",
+    regMazahua: 1,
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Nopal_(Opuntia_ficus-indica),_flores.jpg?width=500",
+    credito: "Fotografía: Juan Carlos Fonseca Mata / Wikimedia Commons (CC BY-SA 4.0)",
+    fuenteImg: "https://commons.wikimedia.org/wiki/File:Nopal_(Opuntia_ficus-indica),_flores.jpg"
+  },
+  {
+    es: "Orégano",
+    maz: "Orégano / K'äxä ts'i'i",
+    en: "Mexican oregano",
+    sci: "Lippia graveolens",
+    cat: "Respiratoria",
+    resumen: "Arbusto aromático mexicano usado tanto en caldos tradicionales como para aliviar la tos.",
+    descripcion: "Arbusto aromático nativo de México cuyas hojas pequeñas desprenden un aroma cálido y especiado rico en carvacrol y timol. Se utiliza para sazonar pozole y caldos, así como en infusiones calientes para calmar la tos y cólicos estomacales.",
+    partes: "Hojas y flores secas.",
+    preparacion: "Infusión de una cucharadita de hojas secas en agua caliente o como condimento culinario.",
+    precaucion: "No ingerir aceites esenciales concentrados directamente y evitar dosis medicinales altas durante el embarazo.",
+    regMazahua: 0,
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Lippia_graveolens,_known_as_Mexican_Oregano_(11628265214).jpg?width=500",
+    credito: "Fotografía: Dick Culbert / Flickr vía Wikimedia Commons (CC BY 2.0)",
+    fuenteImg: "https://commons.wikimedia.org/wiki/File:Lippia_graveolens,_known_as_Mexican_Oregano_(11628265214).jpg"
+  },
+  {
+    es: "Ortiga",
+    maz: "Xits'i k'ü / Ortiga",
+    en: "Stinging nettle",
+    sci: "Urtica dioica",
+    cat: "Otras",
+    resumen: "Planta silvestre rica en hierro y minerales que pierde su efecto urticante al cocinarse.",
+    descripcion: "Planta herbácea con pelillos urticantes en sus hojas que provocan picazón al contacto en fresco. Una vez hervida o seca, sus compuestos irritantes se desactivan y se aprovecha por su riqueza en minerales, vitaminas y propiedades depurativas.",
+    partes: "Hojas y tallos tiernos (siempre cocidos o secos).",
+    preparacion: "Infusión de hojas secas o cocimiento completo; nunca manipular sin protección cuando está fresca.",
+    precaucion: "El contacto con la planta fresca irrita la piel. Consultar al médico si se toman diuréticos o medicamentos para la presión.",
+    regMazahua: 0,
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Urtica_dioica_female_RF.jpg?width=500",
+    credito: "Fotografía: Robert Flogaus-Faust / Wikimedia Commons (CC BY 4.0)",
+    fuenteImg: "https://commons.wikimedia.org/wiki/File:Urtica_dioica_female_RF.jpg"
+  },
+  {
+    es: "Llantén",
+    maz: "Ndäxä k'ü / Llantén",
+    en: "Broadleaf plantain",
+    sci: "Plantago major",
+    cat: "Piel y golpes",
+    resumen: "Planta de hojas anchas con nervaduras marcadas usada en cataplasmas para raspones y picaduras.",
+    descripcion: "Hierba perenne muy resistente que crece en caminos, patios y lugares húmedos, con hojas ovaladas dispuestas en roseta. Sus hojas contienen mucílagos y taninos que ayudan a calmar picaduras de insectos, pequeñas rozaduras e irritaciones.",
+    partes: "Hojas frescas y limpias.",
+    preparacion: "Hojas lavadas y machacadas aplicadas en cataplasma local, o en infusión para lavados externos.",
+    precaucion: "Lavar muy bien las hojas antes de usarlas y evitar aplicar sobre heridas profundas o infectadas.",
+    regMazahua: 0,
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Plantago_major_June_2009_2.jpg?width=500",
+    credito: "Fotografía: Epp / Wikimedia Commons (Dominio público)",
+    fuenteImg: "https://commons.wikimedia.org/wiki/File:Plantago_major_June_2009_2.jpg"
+  },
+  {
+    es: "Hinojo",
+    maz: "Hinojo",
+    en: "Fennel",
+    sci: "Foeniculum vulgare",
+    cat: "Digestiva",
+    resumen: "Planta de follaje plumoso y aroma anisado cuyas semillas alivian gases y cólicos.",
+    descripcion: "Planta herbácea alta de hojas finamente divididas y flores amarillas en umbela. Sus frutos o semillas poseen un sabor dulce similar al anís y son muy apreciados para facilitar la digestión, reducir la hinchazón abdominal y calmar espasmos.",
+    partes: "Semillas (frutos) y tallos tiernos.",
+    preparacion: "Infusión de media cucharadita de semillas ligeramente machacadas en agua caliente durante 10 minutos.",
+    precaucion: "Evitar dosis concentradas durante el embarazo o en personas con alergia a plantas de la familia de la zanahoria (apiáceas).",
+    regMazahua: 0,
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Foeniculum_vulgare_A.jpg?width=500",
+    credito: "Fotografía: Wouter Hagens / Wikimedia Commons (Dominio público)",
+    fuenteImg: "https://commons.wikimedia.org/wiki/File:Foeniculum_vulgare_A.jpg"
+  }
+];
+
+const $ = id => document.getElementById(id);
+const cats = [...new Set(P.map(p => p.cat))];
+
+cats.forEach(c => {
+  const opt = document.createElement("option");
+  opt.value = c;
+  opt.textContent = c;
+  $("cat").appendChild(opt);
+});
+
+function draw() {
+  const q = $("q").value.toLocaleLowerCase("es").trim();
+  const c = $("cat").value;
+
+  const results = P.filter(p => {
+    const searchable = [
+      p.es, p.maz, p.en, p.sci, p.cat,
+      p.resumen, p.descripcion, p.partes, p.preparacion
+    ].join(" ").toLocaleLowerCase("es");
+
+    return (!c || p.cat === c) && (!q || searchable.includes(q));
+  });
+
+  $("cnt").textContent = `${results.length} de ${P.length} plantas`;
+
+  if (!results.length) {
+    $("grid").innerHTML = '<div class="empty">No se encontraron plantas. Prueba otro nombre en español, mazahua, inglés o categoría.</div>';
+    return;
+  }
+
+  $("grid").replaceChildren();
+
+  results.forEach(p => {
+    const card = document.createElement("article");
+    card.className = "card";
+
+    // Contenedor de imagen y leyenda de autoría
+    const figure = document.createElement("figure");
+    figure.className = "card-media";
+
+    const img = document.createElement("img");
+    img.src = p.img;
+    img.alt = `Fotografía de ${p.es} (${p.sci})`;
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.width = 400;
+    img.height = 185;
+    img.onerror = () => { figure.style.display = "none"; };
+
+    const caption = document.createElement("figcaption");
+    caption.className = "img-credit";
+    caption.append(document.createTextNode(p.credito + " · "));
+
+    const sourceLink = document.createElement("a");
+    sourceLink.href = p.fuenteImg;
+    sourceLink.target = "_blank";
+    sourceLink.rel = "noopener noreferrer";
+    sourceLink.textContent = "Ver fuente";
+    caption.appendChild(sourceLink);
+
+    figure.append(img, caption);
+
+    const cb = document.createElement("div");
+    cb.className = "cb";
+
+    const title = document.createElement("h3");
+    title.textContent = p.es;
+
+    const scientific = document.createElement("p");
+    scientific.className = "sci";
+    scientific.textContent = p.sci;
+
+    // Bloque de nombres en Mazahua e Inglés
+    const langs = document.createElement("div");
+    langs.className = "langs";
+
+    const mazLine = document.createElement("div");
+    const mazStrong = document.createElement("strong");
+    mazStrong.textContent = "Mazahua (Jñatrjo): ";
+    mazLine.append(mazStrong, document.createTextNode(p.maz));
+
+    const enLine = document.createElement("div");
+    const enStrong = document.createElement("strong");
+    enStrong.textContent = "Inglés: ";
+    enLine.append(enStrong, document.createTextNode(p.en));
+
+    langs.append(mazLine, enLine);
+
+    // Etiquetas
+    const tagsRow = document.createElement("div");
+    tagsRow.className = "tags-row";
+
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = p.cat;
+    tagsRow.appendChild(tag);
+
+    if (p.regMazahua) {
+      const mazTag = document.createElement("span");
+      mazTag.className = "tag mazahua";
+      mazTag.textContent = "Registro mazahua";
+      tagsRow.appendChild(mazTag);
+    }
+
+    // Resumen breve en tarjeta
+    const summaryText = document.createElement("p");
+    summaryText.textContent = p.resumen;
+
+    // Sección desplegable con descripción desglosada
+    const details = document.createElement("details");
+    const summary = document.createElement("summary");
+    summary.textContent = "Ver ficha detallada y precauciones";
+
+    const detailList = document.createElement("div");
+    detailList.className = "detail-list";
+
+    const addField = (label, value) => {
+      const line = document.createElement("p");
+      const strong = document.createElement("strong");
+      strong.textContent = label + ": ";
+      line.append(strong, document.createTextNode(value));
+      detailList.appendChild(line);
+    };
+
+    addField("Descripción botánica y uso tradicional", p.descripcion);
+    addField("Parte utilizada", p.partes);
+    addField("Preparación tradicional", p.preparacion);
+
+    const warning = document.createElement("div");
+    warning.className = "warn";
+    const warnStrong = document.createElement("strong");
+    warnStrong.textContent = "Precaución: ";
+    warning.append(warnStrong, document.createTextNode(p.precaucion));
+
+    detailList.appendChild(warning);
+    details.append(summary, detailList);
+
+    cb.append(title, scientific, langs, tagsRow, summaryText, details);
+    card.append(figure, cb);
+    $("grid").appendChild(card);
+  });
+}
+
+$("q").addEventListener("input", draw);
+$("cat").addEventListener("change", draw);
+
+function show(id) {
+  const section = $(id);
+  if (!section) return;
+
+  document.querySelectorAll("main section").forEach(s => {
+    s.classList.toggle("on", s.id === id);
+  });
+
+  document.querySelectorAll("nav button[data-s]").forEach(b => {
+    const active = b.dataset.s === id;
+    b.classList.toggle("on", active);
+    if (active) b.setAttribute("aria-current", "page");
+    else b.removeAttribute("aria-current");
+  });
+
+  history.replaceState(null, "", "#" + id);
+  window.scrollTo({ top: 0, behavior: "auto" });
+}
+
+document.querySelectorAll("[data-s]").forEach(button => {
+  button.addEventListener("click", () => show(button.dataset.s));
+});
+
+const initial = location.hash.slice(1);
+if ($(initial) && ["inicio","datos","plantas","cultura","fuentes"].includes(initial)) {
+  show(initial);
+}
+
+draw();
+</script>
+
+</body>
+</html>
